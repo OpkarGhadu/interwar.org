@@ -2,42 +2,59 @@ import type { Person, PersonIndex, PersonPath } from '../../types/Person';
 import { env } from 'cloudflare:workers';
 
 export async function getPeopleIndex(): Promise<PersonIndex[]> {
-    const { results } = await env.interwarDB
-        .prepare(`
-          SELECT PersonId, Slug, Name, SortName 
-          FROM People
-          WHERE PublicationStatus = 1 
-          ORDER BY SortName
-          `)
-        .all<PersonIndex>();
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT
+                p.EntityId,
+                p.Slug,
+                p.Name,
+                p.SortName
+            FROM People p
+            JOIN Entities e ON p.EntityId = e.EntityId
+            WHERE e.PublicationStatus = 1
+            ORDER BY p.SortName
+        `)
+    .all<PersonIndex>();
 
-    return results;
+  return results;
 }
 
-export async function getPersonById(personId: number): Promise<Person> {
-    const { results } = await env.interwarDB
-        .prepare(`
-            SELECT * FROM People 
-            WHERE PersonId = ? AND PublicationStatus = 1`)
-        .bind(personId)
-        .all<Person>();
+export async function getPersonById(entityId: number): Promise<Person> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT
+                p.*,
+                e.DateAdded,
+                e.LastUpdated,
+                e.PublicationStatus
+            FROM People p
+            JOIN Entities e ON p.EntityId = e.EntityId
+            WHERE p.EntityId = ?
+              AND e.PublicationStatus = 1
+        `)
+    .bind(entityId)
+    .all<Person>();
 
-    const person = results[0];
-    if (!person) {
-        throw new Error(`Person not found: ${personId}`);
-    }
+  const person = results[0];
 
-    return person;
+  if (!person) {
+    throw new Error(`Person not found: ${entityId}`);
+  }
+
+  return person;
 }
 
 export async function getPeoplePaths(): Promise<PersonPath[]> {
-    const { results } = await env.interwarDB
-        .prepare(`
-            SELECT PersonId, Slug
-            FROM People
-            WHERE PublicationStatus = 1
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT
+                p.EntityId,
+                p.Slug
+            FROM People p
+            JOIN Entities e ON p.EntityId = e.EntityId
+            WHERE e.PublicationStatus = 1
         `)
-        .all<PersonPath>();
+    .all<PersonPath>();
 
-    return results;
+  return results;
 }

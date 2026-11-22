@@ -6,22 +6,27 @@ DISTINCT prevents duplicate records.
 Sort by publication date, then creation date, then date added.
 */
 export async function getRecordsForPerson(personId: number): Promise<Record[]> {
-  const result = await env.interwarDB
-    .prepare(`
-      SELECT DISTINCT r.*
-      FROM Records r
-      INNER JOIN Relationships rel
-        ON r.RecordId = rel.SubjectId
-      WHERE rel.SubjectType = 'Record'
-        AND rel.ObjectType = 'Person'
-        AND rel.ObjectId = ?
-        AND rel.RelationshipType IN ('features', 'created_by')
-        AND r.PublicationStatus = 1
-      ORDER BY
-        COALESCE(r.Date, r.DateAdded) DESC
-    `)
-    .bind(String(personId))
-    .all<Record>();
+    const { results } = await env.interwarDB
+        .prepare(`
+            SELECT DISTINCT
+                r.*,
+                e.DateAdded,
+                e.LastUpdated,
+                e.PublicationStatus
+            FROM Records r
+            JOIN Entities e ON r.EntityId = e.EntityId
+            JOIN Relationships rel ON r.EntityId = rel.SubjectEntityId
+            JOIN Entities person ON rel.ObjectEntityId = person.EntityId
+            WHERE rel.ObjectEntityId = ?
+              AND rel.RelationshipType IN ('features', 'created_by')
+              AND rel.PublicationStatus = 1
+              AND e.PublicationStatus = 1
+              AND person.EntityType = 'person'
+              AND person.PublicationStatus = 1
+            ORDER BY COALESCE(r.Date, e.DateAdded) DESC
+        `)
+        .bind(personId)
+        .all<Record>();
 
-  return result.results;
+    return results;
 }

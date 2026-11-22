@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getContributorPaths, getContributorById } from "../../lib/db/contributors";
+
+export async function getStaticPaths() {
+  const contributors = await getContributorPaths();
+
+  return contributors.map((contributor) => ({
+    params: {
+      Slug: contributor.Slug,
+    },
+    props: {
+      entityId: contributor.EntityId,
+    },
+  }));
+}
+
+const { entityId } = Astro.props;
+const contributor = await getContributorById(entityId);
+//console.log("CONTRIBUTOR", contributor);
+---
+
+<BaseLayout pageTitle={contributor.Name} description={contributor.Name}>
+  <div>
+    <p>Name: {contributor.Name}</p>
+
+    {contributor.Website && (
+      <p>
+        Website:
+        <a href={contributor.Website}>
+          {contributor.Website}
+        </a>
+      </p>
+    )}
+
+    {contributor.Biography && (
+      <p>About: {contributor.Biography}</p>
+    )}
+  </div>
+</BaseLayout>

@@ -17,14 +17,14 @@ export async function getStaticPaths() {
       Slug: person.Slug,
     },
     props: {
-      personId: person.PersonId
+      entityId: person.EntityId,
     },
   }));
 };
 
-const { personId } = Astro.props;
-const person = await getPersonById(personId);
-const records = await getRecordsForPerson(person.PersonId);
+const { entityId } = Astro.props;
+const person = await getPersonById(entityId);
+const records = await getRecordsForPerson(entityId);
 ---
 
 <BaseLayout
@@ -58,10 +58,10 @@ const records = await getRecordsForPerson(person.PersonId);
     <Records
     records={records}
     />
-    
+
     <Credits
-      dateAdded={person.DateAdded}
-      dateUpdated={person.DateUpdated}
+    dateAdded={person.DateAdded}
+    dateUpdated={person.LastUpdated}
     />
 
   </article>

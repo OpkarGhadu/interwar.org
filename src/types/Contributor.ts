@@ -1,14 +1,19 @@
-export type Contributor = {
-  ContributorId : number;
+import type { EntityMetadata } from "./EntityMetadata";
+
+export type Contributor = EntityMetadata & {
   Slug: string;
   Name: string;
-  SortName: string;
-  Homepage: string | null;
-  About: string | null;
-}
+  Biography: string | null;
+  Website: string | null;
+};
 
 export type ContributorIndex = {
-  ContributorId: number;
+  EntityId: number;
   Slug: string;
   Name: string;
-}
+};
+
+export type ContributorPath = {
+  EntityId: number;
+  Slug: string;
+};

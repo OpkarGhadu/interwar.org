@@ -1,39 +1,35 @@
-export type Record = {
-  // Identity
-  RecordId: number;
+import type { EntityMetadata } from "./EntityMetadata";
+
+export type Record = EntityMetadata & {
   Slug: string;
-
-  // General
-  RecordType: string; // Photo, letter, broadcast, article
-  MediaFormat: string; // image, audio, video, text, files
-  DocumentTitle: string; // what the item is called
-  Abstract: string | null;  // what the item contains
-  Description: string | null; // additional context about the item
+  RecordType: string;
+  MediaFormat: "image" | "audio" | "text" | "video";
+  DocumentTitle: string;
+  Abstract: string | null;
+  Description: string | null;
   Sources: string | null;
-
-  // Text
   OriginalLanguage: string | null;
   OriginalText: string | null;
   TranslatedText: string | null;
-
-  // Auto Dates
-  DateAdded: string;
-  DateUpdated: string;
-
-  // External Reference
+  Date: string | null;
+  DateEnd: string | null;
   InternetArchiveLink: string | null;
-
-  // Media
-  StorageKey: string | null; // Not every record is in R2
-  Caption: string | null; // what the viewer sees
-
-  // Administration
+  StorageKey: string | null;
+  Caption: string | null;
   Rights: string | null;
   Notes: string | null;
-  PublicationStatus: 0 | 1;
+};
 
-  // Dates
-  Date: string | null; // Date of event discussed
-  DateEnd: string | null; // If range, date end
+export type RecordIndex = {
+  EntityId: number;
+  Slug: string;
+  DocumentTitle: string;
+  RecordType: string;
+  MediaFormat: "image" | "audio" | "text" | "video";
+  Date: string | null;
+};
 
+export type RecordPath = {
+  EntityId: number;
+  Slug: string;
 };

@@ -1,5 +1,6 @@
-export type Person = {
-  PersonId: number;
+import type { EntityMetadata } from "./EntityMetadata";
+
+export type Person = EntityMetadata & {
   Slug: string;
   Name: string;
   SortName: string;
@@ -11,19 +12,16 @@ export type Person = {
   Quote: string | null;
   QuoteSource: string | null;
   Biography: string | null;
-  DateAdded: string;
-  DateUpdated: string;
-  PublicationStatus: 0 | 1;
 };
 
 export type PersonIndex = {
-  PersonId: number;
+  EntityId: number;
   Slug: string;
   Name: string;
   SortName: string;
 };
 
 export type PersonPath = {
-    PersonId: number;
-    Slug: string;
+  EntityId: number;
+  Slug: string;
 };
