@@ -1,18 +1,43 @@
-import type { Record } from '../../types/Record';
+import type { Record, RecordIndex, RecordPath } from '../../types/Record';
 import { env } from 'cloudflare:workers';
 
-/*
-DISTINCT prevents duplicate records.
-Sort by publication date, then creation date, then date added.
-*/
-export async function getRecordsForPerson(personId: number): Promise<Record[]> {
-    const { results } = await env.interwarDB
-        .prepare(`
-            SELECT DISTINCT
+// Full record for an individual record page
+export async function getRecordById(entityId: number): Promise<Record> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT
                 r.*,
                 e.DateAdded,
                 e.LastUpdated,
                 e.PublicationStatus
+            FROM Records r
+            JOIN Entities e ON r.EntityId = e.EntityId
+            WHERE r.EntityId = ?
+              AND e.PublicationStatus = 1
+        `)
+    .bind(entityId)
+    .all<Record>();
+
+  const record = results[0];
+
+  if (!record) {
+    throw new Error(`Record not found: ${entityId}`);
+  }
+
+  return record;
+}
+
+// index for a particular person's page
+export async function getRecordsForPerson(entityId: number): Promise<RecordIndex[]> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT DISTINCT
+                r.EntityId,
+                r.Slug,
+                r.DocumentTitle,
+                r.RecordType,
+                r.MediaFormat,
+                r.Date
             FROM Records r
             JOIN Entities e ON r.EntityId = e.EntityId
             JOIN Relationships rel ON r.EntityId = rel.SubjectEntityId
@@ -25,8 +50,44 @@ export async function getRecordsForPerson(personId: number): Promise<Record[]> {
               AND person.PublicationStatus = 1
             ORDER BY COALESCE(r.Date, e.DateAdded) DESC
         `)
-        .bind(personId)
-        .all<Record>();
+    .bind(entityId)
+    .all<RecordIndex>();
 
-    return results;
+  return results;
+}
+
+// Entity IDs and slugs for static paths
+export async function getRecordPaths(): Promise<RecordPath[]> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT
+                r.EntityId,
+                r.Slug
+            FROM Records r
+            JOIN Entities e ON r.EntityId = e.EntityId
+            WHERE e.PublicationStatus = 1
+        `)
+    .all<RecordPath>();
+
+  return results;
+}
+
+export async function getRecordIndex(): Promise<RecordIndex[]> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT
+                r.EntityId,
+                r.Slug,
+                r.DocumentTitle,
+                r.RecordType,
+                r.MediaFormat,
+                r.Date
+            FROM Records r
+            JOIN Entities e ON r.EntityId = e.EntityId
+            WHERE e.PublicationStatus = 1
+            ORDER BY COALESCE(r.Date, e.DateAdded) DESC
+        `)
+    .all<RecordIndex>();
+
+  return results;
 }

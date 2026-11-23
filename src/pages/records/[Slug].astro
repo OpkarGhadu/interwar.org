@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getRecordPaths, getRecordById } from "../../lib/db/records";
+
+const mediaURL = "https://media.interwar.org";
+
+export async function getStaticPaths() {
+  const records = await getRecordPaths();
+
+  return records.map((record) => ({
+    params: { Slug: record.Slug },
+    props: { entityId: record.EntityId },
+  }));
+}
+
+const { entityId } = Astro.props;
+const record = await getRecordById(entityId);
+
+const mediaLink = record.StorageKey
+  ? `${mediaURL}/${record.StorageKey}`
+  : null;
+---
+
+<BaseLayout
+  pageTitle={record.DocumentTitle}
+  description={record.Abstract ?? record.DocumentTitle}
+>
+  <article>
+    <h1>{record.DocumentTitle}</h1>
+
+    {record.Date && <p>Date: {record.Date}</p>}
+    <p>Type: {record.RecordType}</p>
+    <p>Format: {record.MediaFormat}</p>
+
+    {record.Abstract && <p>{record.Abstract}</p>}
+    {record.Description && <p>{record.Description}</p>}
+
+    {mediaLink && record.MediaFormat === "image" && (
+      <img
+        src={mediaLink}
+        alt={record.Caption ?? record.DocumentTitle}
+        loading="lazy"
+      />
+    )}
+
+    {mediaLink && record.MediaFormat === "audio" && (
+      <audio controls preload="metadata">
+        <source src={mediaLink} />
+        Your browser does not support audio playback.
+      </audio>
+    )}
+
+    {mediaLink && record.MediaFormat === "video" && (
+      <video controls preload="metadata">
+        <source src={mediaLink} />
+        Your browser does not support video playback.
+      </video>
+    )}
+
+    {record.InternetArchiveLink && (
+      <p>
+        <a
+          href={record.InternetArchiveLink}
+        >
+          View on Internet Archive
+        </a>
+      </p>
+    )}
+
+    {record.OriginalText && (
+      <section>
+        <h2>Original Text</h2>
+        <p>{record.OriginalText}</p>
+      </section>
+    )}
+
+    {record.TranslatedText && (
+      <section>
+        <h2>Translated Text</h2>
+        <p>{record.TranslatedText}</p>
+      </section>
+    )}
+
+    {record.Sources && (
+      <section>
+        <h2>Sources</h2>
+        <p>{record.Sources}</p>
+      </section>
+    )}
+
+    {record.Caption && <p>{record.Caption}</p>}
+    {record.Rights && <p>Rights: {record.Rights}</p>}
+    {record.Notes && <p>Notes: {record.Notes}</p>}
+  </article>
+</BaseLayout>

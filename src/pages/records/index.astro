@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getRecordIndex } from "../../lib/db/records";
+
+const name = "Records";
+const description = "Browse all records.";
+const records = await getRecordIndex();
+---
+
+<BaseLayout pageTitle={name} description={description}>
+  <h1>Records</h1>
+
+  <ul>
+    {records.map((record) => (
+      <li>
+        <a href={`/records/${record.Slug}/`}>
+          {record.DocumentTitle}
+        </a>
+        {record.Date && <span> — {record.Date}</span>}
+        <span> ({record.MediaFormat})</span>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
