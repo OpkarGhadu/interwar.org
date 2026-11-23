@@ -3,11 +3,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getRecordIndex } from "../../lib/db/records";
 
 const name = "Records";
-const description = "Browse all records.";
+const description = "Browse records of interwar history.";
 const records = await getRecordIndex();
 ---
 
-<BaseLayout pageTitle={name} description={description}>
+<BaseLayout pageTitle={name} pageDescription={description}>
   <h1>Records</h1>
 
   <ul>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout  from "../layouts/BaseLayout.astro";
 const name = "Donate";
-const description = "Donate to Interwar";
+const description = "Donate";
 
 interface Link {
   title: string;
@@ -18,7 +18,7 @@ const DonationLinks: Link[] = [
 
 <BaseLayout 
 	pageTitle={name}
-	description={description}
+	pageDescription={description}
 >
 	<div>
 		<h1>{name}</h1>

@@ -20,7 +20,7 @@ const contributor = await getContributorById(entityId);
 //console.log("CONTRIBUTOR", contributor);
 ---
 
-<BaseLayout pageTitle={contributor.Name} description={contributor.Name}>
+<BaseLayout pageTitle={contributor.Name} pageDescription={contributor.Name}>
   <div>
     <p>Name: {contributor.Name}</p>
 

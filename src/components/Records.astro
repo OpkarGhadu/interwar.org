@@ -33,8 +33,8 @@ const groupedRecords = categories
     records: records
       .filter((record) => record.MediaFormat === category.type)
       .sort((a, b) => {
-        const dateA = a.Date || "";
-        const dateB = b.Date || "";
+        const dateA = a.Date || "Unknown";
+        const dateB = b.Date || "Unknown";
         return dateB.localeCompare(dateA);
       }),
   }))
@@ -50,12 +50,13 @@ const groupedRecords = categories
 {groupedRecords.length > 0 && (
   <section class="records">
     <h2>Records</h2>
-
+    {/* Anchor for each category type 
     <nav>
       {groupedRecords.map((category) => (
         <a href={`#${category.type}`}>{category.title}</a>
       ))}
     </nav>
+        */}
 
     {groupedRecords.map((category) => (
       <section id={category.type}>
