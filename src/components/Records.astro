@@ -43,7 +43,6 @@ const groupedRecords = categories
 // const mediaURL = "https://media.interwar.org";
 //console.log("Records: ", records);
 //console.log("Grouped Records: ", groupedRecords);
-
 ---
 
 
@@ -65,10 +64,17 @@ const groupedRecords = categories
         <ul>
           {category.records.map((record) => (
             <li>
+              {/* If record date length is < 10, it is not
+                a complete date, so add circa 
+              */}
+              {record.Date 
+                ? record.Date.length === 10 
+                  ? <span>{record.Date}: </span> 
+                  : <span>c. {record.Date}: </span> 
+                : <span>Unknown Date: </span> }
               <a href={`/records/${record.Slug}`}>
                 {record.DocumentTitle}
               </a>
-              {record.Date && <span> - {record.Date}</span>}
             </li>
           ))}
         </ul>

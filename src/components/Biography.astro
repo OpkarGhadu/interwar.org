@@ -1,12 +1,15 @@
 ---
+import { marked } from "marked";
+
 const { biography } = Astro.props;
+const renderedBiography = biography ? await marked.parse(biography) : "";
 ---
 
 {
   biography && (
     <section>
       <h2>Biography</h2>
-      <pre>{biography}</pre>
+      <div set:html={renderedBiography} />
     </section>
   )
 }
@@ -14,10 +17,5 @@ const { biography } = Astro.props;
 <style>
   section {
     max-width: 750px;
-  }
-  pre {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    font-family: inherit;
   }
 </style>
