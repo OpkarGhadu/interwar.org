@@ -1,0 +1,186 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getEventsPaths, getEventById, getRecordsForEvent } from "../../lib/db/events";
+import Credits from "../../components/Credits.astro";
+
+export async function getStaticPaths() {
+  const events = await getEventsPaths();
+
+  return events.map((event) => ({
+    params: {
+      Slug: event.Slug,
+    },
+    props: {
+      entityId: event.EntityId,
+    },
+  }));
+}
+
+const { entityId } = Astro.props;
+
+// Fetch event data and related records concurrently
+const [event, records] = await Promise.all([
+  getEventById(entityId),
+  getRecordsForEvent(entityId),
+]);
+
+// Group records by media format category
+const categories = [
+  { type: "image", title: "Images" },
+  { type: "audio", title: "Audio" },
+  { type: "text", title: "Texts" },
+  { type: "video", title: "Videos" },
+];
+
+const groupedRecords = categories
+  .map((category) => ({
+    ...category,
+    records: records
+      .filter((record) => record.MediaFormat === category.type)
+      .sort((a, b) => {
+        const dateA = a.Date || "Unknown";
+        const dateB = b.Date || "Unknown";
+        return dateB.localeCompare(dateA);
+      }),
+  }))
+  .filter((category) => category.records.length > 0);
+---
+
+<BaseLayout
+  pageTitle={event.Name}
+  pageDescription={event.Description || event.Name}
+>
+  <article class="event-page">
+
+    <header class="event-header">
+      <h1>{event.Name}</h1>
+    </header>
+
+    <section class="event-details">
+      {(event.StartDate || event.EndDate) && (
+        <div class="detail">
+          <h2>Date</h2>
+          <p>
+            {event.StartDate || "Unknown"}
+            {event.EndDate && event.EndDate !== event.StartDate && (
+              <> – {event.EndDate}</>
+            )}
+          </p>
+        </div>
+      )}
+
+      {event.Location && (
+        <div class="detail">
+          <h2>Location</h2>
+          <p>{event.Location}</p>
+        </div>
+      )}
+    </section>
+
+    {event.Description && (
+      <section class="event-description">
+        <h2>Description</h2>
+        <p>{event.Description}</p>
+      </section>
+    )}
+
+    {/* Simple Grouped Records Section */}
+    {groupedRecords.length > 0 && (
+      <section class="event-records">
+        <h2>Records</h2>
+
+        {groupedRecords.map((category) => (
+          <section id={category.type} class="category-group">
+            <h3>{category.title}</h3>
+
+            <ul>
+              {category.records.map((record) => (
+                <li>
+                  {record.Date 
+                    ? record.Date.length === 10 
+                      ? <span>{record.Date}: </span> 
+                      : <span>c. {record.Date}: </span> 
+                    : <span>Unknown Date: </span>}
+                  <a href={`/records/${record.Slug}`}>
+                    {record.DocumentTitle}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </section>
+    )}
+
+    {event.Sources && (
+      <section class="event-sources">
+        <h2>Sources</h2>
+        <p>{event.Sources}</p>
+      </section>
+    )}
+
+    <Credits
+      dateAdded={event.DateAdded}
+      dateUpdated={event.LastUpdated}
+    />
+
+  </article>
+</BaseLayout>
+
+<style>
+.event-page {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.event-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.event-details {
+  margin-bottom: 2rem;
+}
+
+.detail {
+  margin-bottom: 1rem;
+}
+
+.detail h2,
+.event-description h2,
+.event-records h2,
+.event-sources h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.detail p,
+.event-description p,
+.event-sources p {
+  white-space: pre-wrap;
+}
+
+.event-description,
+.event-records,
+.event-sources {
+  margin-bottom: 2rem;
+}
+
+.category-group {
+  margin-bottom: 1.25rem;
+}
+
+.category-group h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.category-group ul {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.category-group li {
+  margin-bottom: 0.25rem;
+}
+</style>

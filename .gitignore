@@ -1,6 +1,6 @@
 # misc files
 todo.txt
-dump.sql
+_assets/
 
 # build output
 dist/

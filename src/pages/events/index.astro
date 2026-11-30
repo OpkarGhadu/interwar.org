@@ -1,7 +1,10 @@
 ---
 import BaseLayout  from "../../layouts/BaseLayout.astro";
+import { getEventsIndex } from "../../lib/db/events";
+
 const name = "Events";
 const description = "Events";
+const eventsIndex = await getEventsIndex();
 ---
 
 <BaseLayout 
@@ -10,6 +13,13 @@ const description = "Events";
 >
 	<div>
 		<h1>Events</h1>
+		    <ul>
+      {eventsIndex.map((event) => (
+        <li>
+          <a href={`/events/${event.Slug}/`}>{event.Name}</a>
+        </li>
+      ))}
+    </ul>
 	</div>
 
 </BaseLayout>

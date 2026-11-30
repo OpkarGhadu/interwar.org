@@ -1,7 +1,10 @@
 ---
 import BaseLayout  from "../../layouts/BaseLayout.astro";
+import { getTopicsIndex } from "../../lib/db/topics";
+
 const name = "Topics";
 const description = "Browse topics on Interwar History.";
+const topicsIndex = await getTopicsIndex();
 ---
 
 <BaseLayout 
@@ -10,6 +13,13 @@ const description = "Browse topics on Interwar History.";
 >
 	<div>
 		<h1>Topics</h1>
+				    <ul>
+      {topicsIndex.map((topics) => (
+        <li>
+          <a href={`/topics/${topics.Slug}/`}>{topics.Name}</a>
+        </li>
+      ))}
+    </ul>
 	</div>
 
 </BaseLayout>

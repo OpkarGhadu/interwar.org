@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getRecordPaths, getRecordById } from "../../lib/db/records";
+import { marked } from "marked";
 
 const mediaURL = "https://media.interwar.org";
 
@@ -19,6 +20,8 @@ const record = await getRecordById(entityId);
 const mediaLink = record.StorageKey
   ? `${mediaURL}/${record.StorageKey}`
   : null;
+
+const renderedOriginalText = record.OriginalText ? await marked.parse(record.OriginalText) : "";
 ---
 
 <BaseLayout
@@ -70,7 +73,7 @@ const mediaLink = record.StorageKey
     {record.OriginalText && (
       <section>
         <h2>Original Text</h2>
-        <p>{record.OriginalText}</p>
+        <p set:html={renderedOriginalText}/>
       </section>
     )}
 
@@ -90,6 +93,7 @@ const mediaLink = record.StorageKey
 
     {record.Caption && <p>{record.Caption}</p>}
     {record.Rights && <p>Rights: {record.Rights}</p>}
-    {record.Notes && <p>Notes: {record.Notes}</p>}
+    {record.Notes && <p>Editors Notes: {record.Notes}</p>}
   </article>
 </BaseLayout>
+

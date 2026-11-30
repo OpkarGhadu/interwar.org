@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getTopicsPaths, getTopicById, getEventsForTopic } from "../../lib/db/topics";
+import Credits from "../../components/Credits.astro";
+
+export async function getStaticPaths() {
+  const topics = await getTopicsPaths();
+
+  return topics.map((topic) => ({
+    params: {
+      Slug: topic.Slug,
+    },
+    props: {
+      entityId: topic.EntityId,
+    },
+  }));
+}
+
+const { entityId } = Astro.props;
+
+// Fetch topic details and associated events concurrently
+const [topic, events] = await Promise.all([
+  getTopicById(entityId),
+  getEventsForTopic(entityId),
+]);
+---
+
+<BaseLayout
+  pageTitle={topic.Name}
+  pageDescription={topic.Description || topic.Name}
+>
+  <article class="topic-page">
+
+    <header class="topic-header">
+      <h1>{topic.Name}</h1>
+    </header>
+
+    {topic.Description && (
+      <section class="topic-description">
+        <p>{topic.Description}</p>
+      </section>
+    )}
+
+    {/* Simple Events List Section */}
+    {events && events.length > 0 && (
+      <section class="topic-events">
+        <h2>Events ({events.length})</h2>
+        <ul>
+          {events.map((event) => (
+            <li>
+              {event.StartDate ? (
+                <span>{event.StartDate}: </span>
+              ) : (
+                <span>Unknown Date: </span>
+              )}
+              <a href={`/events/${event.Slug}`}>
+                {event.Name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {topic.Sources && (
+      <section class="topic-sources">
+        <h2>Sources</h2>
+        <p>{topic.Sources}</p>
+      </section>
+    )}
+
+    <Credits
+      dateAdded={topic.DateAdded}
+      dateUpdated={topic.LastUpdated}
+    />
+
+  </article>
+</BaseLayout>
+
+<style>
+.topic-page {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.topic-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.topic-description,
+.topic-events,
+.topic-sources {
+  margin-bottom: 2rem;
+}
+
+.topic-events h2,
+.topic-sources h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.topic-description p,
+.topic-sources p {
+  white-space: pre-wrap;
+}
+
+.topic-events ul {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.topic-events li {
+  margin-bottom: 0.25rem;
+}
+</style>
