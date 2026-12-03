@@ -17,6 +17,8 @@ export type Record = EntityMetadata & {
   StorageKey: string | null;
   Rights: string | null;
   Notes: string | null;
+  City: string | null;
+  Country: string | null;
 };
 
 export type RecordIndex = {

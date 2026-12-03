@@ -101,7 +101,8 @@ Record Metadata:
     <section>
       <h2>Overview</h2>
       {record.Date && <p>Date: {record.Date}</p>}
-      <p>Location:</p>
+      <p>Country: {record.Country || "Unknown"}</p>
+      <p>City: {record.City || "Unknown"}</p>
       <p>Format: {record.MediaFormat}</p>
       <p>Type: {record.RecordType}</p>
 

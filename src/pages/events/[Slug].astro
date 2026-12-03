@@ -69,12 +69,11 @@ const groupedRecords = categories
         </div>
       )}
 
-      {event.Location && (
         <div class="detail">
           <h2>Location</h2>
-          <p>{event.Location}</p>
-        </div>
-      )}
+          <p>Country: {event.Country || "Unknown"}</p>
+          <p>City: {event.City || "Unknown"}</p>
+        </div>  
     </section>
 
     {event.Description && (

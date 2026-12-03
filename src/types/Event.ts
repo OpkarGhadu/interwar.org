@@ -5,9 +5,10 @@ export type Event = EntityMetadata & {
   Name: string;
   StartDate: string | null;
   EndDate: string | null;
-  Location: string | null;
   Description: string | null;
   Sources: string | null;
+  City: string | null;
+  Country: string | null;
 };
 
 export type EventIndex = {
