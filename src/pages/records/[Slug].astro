@@ -55,7 +55,9 @@ Record Metadata:
 >
   <article>
     {/* MediaFormat determines page layout */}
-    <h1>{record.DocumentTitle}</h1>
+    <section>
+      <h1>{record.DocumentTitle}</h1>
+    </section>
 
     {mediaLink && record.MediaFormat === "image" && (
       <img
@@ -80,26 +82,12 @@ Record Metadata:
       </video>
     )}
 
-    <h2>Overview</h2>
-    {record.Date && <p>Date: {record.Date}</p>}
-    <p>Location:</p>
-    <p>Format: {record.MediaFormat}</p>
-    <p>Type: {record.RecordType}</p>
-
-    {record.Abstract && <p>Abstract: {record.Abstract}</p>}
-
-    {record.Description && <p>Description: {record.Description}</p>}
-
-    {record.InternetArchiveLink && (
-      <p>
-        <a href={record.InternetArchiveLink}>View on Internet Archive</a>
-      </p>
-    )}
-
     {record.OriginalText && (
       <section>
         <h2>Original Text</h2>
-        <p set:html={renderedOriginalText} />
+        <div class="text">
+          <p class="text" set:html={renderedOriginalText} />
+        </div>
       </section>
     )}
 
@@ -111,11 +99,27 @@ Record Metadata:
     )}
 
     <section>
+      <h2>Overview</h2>
+      {record.Date && <p>Date: {record.Date}</p>}
+      <p>Location:</p>
+      <p>Format: {record.MediaFormat}</p>
+      <p>Type: {record.RecordType}</p>
+
+      {record.Abstract && <p>Abstract: {record.Abstract}</p>}
+
+      {record.Description && <p>Description: {record.Description}</p>}
+
+      {record.InternetArchiveLink && (
+        <p>
+          <a href={record.InternetArchiveLink}>View on Internet Archive</a>
+        </p>
+      )}
+
       <h2>Credits</h2>
       <p>Source: {record.Sources || "Unknown"}</p>
       <p>Rights: {record.Rights || "Unknown"}</p>
-    </section>  
-    {record.Notes && <p>Editors Note: {record.Notes}</p>}
+      {record.Notes && <p>Editors Note: {record.Notes}</p>}
+    </section>
   </article>
 </BaseLayout>
 
@@ -123,4 +127,20 @@ Record Metadata:
   p {
     margin-bottom: 0.5rem;
   }
+
+.text {
+  h1, h2, h3, h4 {
+    text-align: center;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    text-indent: 1em;
+  }
+
+  ul, ol {
+    margin-bottom: 1rem;
+    margin-left: 2rem;
+  }
+}
 </style>
