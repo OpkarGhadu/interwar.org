@@ -38,12 +38,16 @@ const groupedRecords = categories
     records: records
       .filter((record) => record.MediaFormat === category.type)
       .sort((a, b) => {
+        // Sorted old -> new
         const dateA = a.Date || "Unknown";
         const dateB = b.Date || "Unknown";
-        return dateB.localeCompare(dateA);
+        return dateA.localeCompare(dateB);
       }),
   }))
   .filter((category) => category.records.length > 0);
+
+// Ten digit date: "YYYY-MM-DD"
+const FULL_DATE_LENGTH = 10;
 ---
 
 <BaseLayout
@@ -96,7 +100,7 @@ const groupedRecords = categories
               {category.records.map((record) => (
                 <li>
                   {record.Date 
-                    ? record.Date.length === 10 
+                    ? record.Date.length === FULL_DATE_LENGTH 
                       ? <span>{record.Date}: </span> 
                       : <span>c. {record.Date}: </span> 
                     : <span>Unknown Date: </span>}

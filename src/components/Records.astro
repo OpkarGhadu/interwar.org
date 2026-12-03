@@ -32,10 +32,10 @@ const groupedRecords = categories
     ...category,
     records: records
       .filter((record) => record.MediaFormat === category.type)
-      .sort((a, b) => {
+      .sort((a, b) => { // Sort old -> new
         const dateA = a.Date || "Unknown";
         const dateB = b.Date || "Unknown";
-        return dateB.localeCompare(dateA);
+        return dateA.localeCompare(dateB);
       }),
   }))
   .filter((category) => category.records.length > 0);
@@ -43,6 +43,9 @@ const groupedRecords = categories
 // const mediaURL = "https://media.interwar.org";
 //console.log("Records: ", records);
 //console.log("Grouped Records: ", groupedRecords);
+
+// Ten digit date: "YYYY-MM-DD"
+const FULL_DATE_LENGTH = 10;
 ---
 
 
@@ -68,7 +71,7 @@ const groupedRecords = categories
                 a complete date, so add circa 
               */}
               {record.Date 
-                ? record.Date.length === 10 
+                ? record.Date.length === FULL_DATE_LENGTH 
                   ? <span>{record.Date}: </span> 
                   : <span>c. {record.Date}: </span> 
                 : <span>Unknown Date: </span> }
