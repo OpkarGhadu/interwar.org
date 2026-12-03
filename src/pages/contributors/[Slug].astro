@@ -25,12 +25,7 @@ const contributor = await getContributorById(entityId);
     <p>Name: {contributor.Name}</p>
 
     {contributor.Website && (
-      <p>
-        Website:
-        <a href={contributor.Website}>
-          {contributor.Website}
-        </a>
-      </p>
+      <p>Website: <a href={contributor.Website}>{contributor.Website}</a></p>
     )}
 
     {contributor.Biography && (

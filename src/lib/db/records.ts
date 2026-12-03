@@ -85,7 +85,7 @@ export async function getRecordIndex(): Promise<RecordIndex[]> {
             FROM Records r
             JOIN Entities e ON r.EntityId = e.EntityId
             WHERE e.PublicationStatus = 1
-            ORDER BY COALESCE(r.Date, e.DateAdded) DESC
+            ORDER BY COALESCE(r.Date, e.DateAdded) ASC
         `)
     .all<RecordIndex>();
 
