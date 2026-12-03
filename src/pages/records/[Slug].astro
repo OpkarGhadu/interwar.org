@@ -17,11 +17,36 @@ export async function getStaticPaths() {
 const { entityId } = Astro.props;
 const record = await getRecordById(entityId);
 
-const mediaLink = record.StorageKey
-  ? `${mediaURL}/${record.StorageKey}`
-  : null;
+const mediaLink = record.StorageKey ? `${mediaURL}/${record.StorageKey}` : null;
 
-const renderedOriginalText = record.OriginalText ? await marked.parse(record.OriginalText) : "";
+const renderedOriginalText = record.OriginalText
+  ? await marked.parse(record.OriginalText)
+  : "";
+/* 
+Entity Metadata:
+  EntityId: number;
+  DateAdded: string;
+  LastUpdated: string;
+  PublicationStatus: PublicationStatus;
+Record Metadata:
+  Slug: string;                                           All
+  RecordType: string;                                     All 
+  MediaFormat: "image" | "audio" | "text" | "video";      All
+  DocumentTitle: string;                                  All
+  Abstract: string | null;                                All
+  Description: string | null;                             All
+  Sources: string | null;                                 All
+  OriginalLanguage: string | null;                        Needed?
+  OriginalText: string | null;                            Needed?
+  TranslatedText: string | null;                          Needed?
+  Date: string | null;                                    All
+  DateEnd: string | null;                                 All
+  InternetArchiveLink: string | null;                     All
+  StorageKey: string | null;                              All
+  Caption: string | null;                                 All
+  Rights: string | null;                                  All
+  Notes: string | null;                                   All
+*/
 ---
 
 <BaseLayout
@@ -29,23 +54,18 @@ const renderedOriginalText = record.OriginalText ? await marked.parse(record.Ori
   pageDescription={record.Abstract ?? record.DocumentTitle}
 >
   <article>
+    {/* MediaFormat determines page layout */}
     <h1>{record.DocumentTitle}</h1>
-
-    {record.Date && <p>Date: {record.Date}</p>}
-    <p>Type: {record.RecordType}</p>
-    <p>Format: {record.MediaFormat}</p>
-
-    {record.Abstract && <p>{record.Abstract}</p>}
-    {record.Description && <p>{record.Description}</p>}
 
     {mediaLink && record.MediaFormat === "image" && (
       <img
         src={mediaLink}
-        alt={record.Caption ?? record.DocumentTitle}
+        alt={record.Abstract ?? record.DocumentTitle}
         loading="lazy"
       />
     )}
 
+    {/*<a href={mediaLink} download>Download</a>*/}
     {mediaLink && record.MediaFormat === "audio" && (
       <audio controls preload="metadata">
         <source src={mediaLink} />
@@ -60,20 +80,26 @@ const renderedOriginalText = record.OriginalText ? await marked.parse(record.Ori
       </video>
     )}
 
+    <h2>Overview</h2>
+    {record.Date && <p>Date: {record.Date}</p>}
+    <p>Location:</p>
+    <p>Format: {record.MediaFormat}</p>
+    <p>Type: {record.RecordType}</p>
+
+    {record.Abstract && <p>Abstract: {record.Abstract}</p>}
+
+    {record.Description && <p>Description: {record.Description}</p>}
+
     {record.InternetArchiveLink && (
       <p>
-        <a
-          href={record.InternetArchiveLink}
-        >
-          View on Internet Archive
-        </a>
+        <a href={record.InternetArchiveLink}>View on Internet Archive</a>
       </p>
     )}
 
     {record.OriginalText && (
       <section>
         <h2>Original Text</h2>
-        <p set:html={renderedOriginalText}/>
+        <p set:html={renderedOriginalText} />
       </section>
     )}
 
@@ -84,16 +110,17 @@ const renderedOriginalText = record.OriginalText ? await marked.parse(record.Ori
       </section>
     )}
 
-    {record.Sources && (
-      <section>
-        <h2>Sources</h2>
-        <p>{record.Sources}</p>
-      </section>
-    )}
-
-    {record.Caption && <p>{record.Caption}</p>}
-    {record.Rights && <p>Rights: {record.Rights}</p>}
+    <section>
+      <h2>Credits</h2>
+      <p>Source: {record.Sources || "Unknown"}</p>
+      <p>Rights: {record.Rights || "Unknown"}</p>
+    </section>  
     {record.Notes && <p>Editors Note: {record.Notes}</p>}
   </article>
 </BaseLayout>
 
+<style>
+  p {
+    margin-bottom: 0.5rem;
+  }
+</style>

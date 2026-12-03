@@ -15,7 +15,6 @@ export type Record = EntityMetadata & {
   DateEnd: string | null;
   InternetArchiveLink: string | null;
   StorageKey: string | null;
-  Caption: string | null;
   Rights: string | null;
   Notes: string | null;
 };
