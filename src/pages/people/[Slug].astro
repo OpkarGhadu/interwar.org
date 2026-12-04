@@ -1,7 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPeoplePaths, getPersonById } from "../../lib/db/people";
-import { getRecordsForPerson } from "../../lib/db/records";
+// import { getRecordsForPerson } from "../../lib/db/records";
+
+import {
+  getRecordsCreatedByPerson,
+  getRecordsFeaturingPerson,
+} from "../../lib/db/records";
 
 import Quote from "../../components/Quote.astro";
 import Details from "../../components/Details.astro";
@@ -20,11 +25,16 @@ export async function getStaticPaths() {
       entityId: person.EntityId,
     },
   }));
-};
+}
 
 const { entityId } = Astro.props;
 const person = await getPersonById(entityId);
-const records = await getRecordsForPerson(entityId);
+
+const createdRecords = await getRecordsCreatedByPerson(entityId);
+const featuredRecords = await getRecordsFeaturingPerson(entityId);
+//const records = await getRecordsForPerson(entityId);
+//console.log("CREATED ", createdRecords);
+//console.log("FEATURED ", featuredRecords);
 ---
 
 <BaseLayout
@@ -32,7 +42,6 @@ const records = await getRecordsForPerson(entityId);
   pageDescription={person.Abstract || person.Name}
 >
   <article class="person-page">
-
     <header class="person-header">
       <h1>{person.Name}</h1>
     </header>
@@ -51,33 +60,34 @@ const records = await getRecordsForPerson(entityId);
       abstract={person.Abstract}
     />
 
-    <Biography
-      biography={person.Biography}
-    />
+    <Biography biography={person.Biography} />
 
-    <Records
-    records={records}
-    />
+    {createdRecords.length > 0 && (
+      <section>
+        <h2>Records Created by {person.Name}</h2>
+        <Records records={createdRecords} />
+      </section>
+    )}
 
-    <Credits
-    dateAdded={person.DateAdded}
-    dateUpdated={person.LastUpdated}
-    />
+    {featuredRecords.length > 0 && (
+      <section>
+        <h2>Records Featuring {person.Name}</h2>
+        <Records records={featuredRecords} />
+      </section>
+    )}
 
+    <Credits dateAdded={person.DateAdded} dateUpdated={person.LastUpdated} />
   </article>
 </BaseLayout>
 
 <style>
-.person-page {
-  max-width: 900px;
-  margin-inline: auto;
-}
+  .person-page {
+    max-width: 900px;
+    margin-inline: auto;
+  }
 
-.person-header{
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-}
-
+  .person-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+  }
 </style>
-
-

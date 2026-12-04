@@ -28,6 +28,7 @@ export async function getRecordById(entityId: number): Promise<Record> {
 }
 
 // index for a particular person's page
+/*
 export async function getRecordsForPerson(entityId: number): Promise<RecordIndex[]> {
   const { results } = await env.interwarDB
     .prepare(`
@@ -44,6 +45,65 @@ export async function getRecordsForPerson(entityId: number): Promise<RecordIndex
             JOIN Entities person ON rel.ObjectEntityId = person.EntityId
             WHERE rel.ObjectEntityId = ?
               AND rel.RelationshipType IN ('features', 'created_by')
+              AND rel.PublicationStatus = 1
+              AND e.PublicationStatus = 1
+              AND person.EntityType = 'person'
+              AND person.PublicationStatus = 1
+            ORDER BY COALESCE(r.Date, e.DateAdded) DESC
+        `)
+    .bind(entityId)
+    .all<RecordIndex>();
+
+  return results;
+}
+*/
+
+// Records created by a particular person
+export async function getRecordsCreatedByPerson(entityId: number): Promise<RecordIndex[]> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT DISTINCT
+                r.EntityId,
+                r.Slug,
+                r.DocumentTitle,
+                r.RecordType,
+                r.MediaFormat,
+                r.Date
+            FROM Records r
+            JOIN Entities e ON r.EntityId = e.EntityId
+            JOIN Relationships rel ON r.EntityId = rel.SubjectEntityId
+            JOIN Entities person ON rel.ObjectEntityId = person.EntityId
+            WHERE rel.ObjectEntityId = ?
+              AND rel.RelationshipType = 'created_by'
+              AND rel.PublicationStatus = 1
+              AND e.PublicationStatus = 1
+              AND person.EntityType = 'person'
+              AND person.PublicationStatus = 1
+            ORDER BY COALESCE(r.Date, e.DateAdded) DESC
+        `)
+    .bind(entityId)
+    .all<RecordIndex>();
+
+  return results;
+}
+
+// Records featuring a particular person
+export async function getRecordsFeaturingPerson(entityId: number): Promise<RecordIndex[]> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT DISTINCT
+                r.EntityId,
+                r.Slug,
+                r.DocumentTitle,
+                r.RecordType,
+                r.MediaFormat,
+                r.Date
+            FROM Records r
+            JOIN Entities e ON r.EntityId = e.EntityId
+            JOIN Relationships rel ON r.EntityId = rel.SubjectEntityId
+            JOIN Entities person ON rel.ObjectEntityId = person.EntityId
+            WHERE rel.ObjectEntityId = ?
+              AND rel.RelationshipType = 'features'
               AND rel.PublicationStatus = 1
               AND e.PublicationStatus = 1
               AND person.EntityType = 'person'
