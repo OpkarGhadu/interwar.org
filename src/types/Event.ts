@@ -16,6 +16,7 @@ export type EventIndex = {
   Slug: string;
   Name: string;
   StartDate: string | null;
+  EndDate: string | null;
 };
 
 export type EventPath = {

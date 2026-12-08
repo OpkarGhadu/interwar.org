@@ -9,7 +9,8 @@ export async function getEventsIndex(): Promise<EventIndex[]> {
                 ev.EntityId,
                 ev.Slug,
                 ev.Name,
-                ev.StartDate
+                ev.StartDate,
+                ev.EndDate
             FROM Events ev
             JOIN Entities e ON ev.EntityId = e.EntityId
             WHERE e.PublicationStatus = 1

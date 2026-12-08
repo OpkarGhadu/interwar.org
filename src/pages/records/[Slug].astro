@@ -99,8 +99,9 @@ Record Metadata:
     )}
 
     <section>
-      <h2>Overview</h2>
+      <h2>Record Information</h2>
       {record.Date && <p>Date: {record.Date}</p>}
+      {record.DateEnd && <p>End Date: {record.DateEnd}</p>}
       <p>Country: {record.Country || "Unknown"}</p>
       <p>City: {record.City || "Unknown"}</p>
       <p>Format: {record.MediaFormat}</p>
@@ -116,7 +117,7 @@ Record Metadata:
         </p>
       )}
 
-      <h2>Credits</h2>
+      <h2>Sources and Notes</h2>
       <p>Source: {record.Sources || "Unknown"}</p>
       <p>Rights: {record.Rights || "Unknown"}</p>
       {record.Notes && <p>Editors Note: {record.Notes}</p>}
