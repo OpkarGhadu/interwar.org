@@ -1,6 +1,7 @@
 ---
 import wikidataIcon from "../assets/wikidata.svg";
 import wikipediaIcon from "../assets/wikipedia.svg";
+import Date from "./Date.astro";
 
 const { aliases, wikidataId, birthDate, deathDate, abstract } = Astro.props;
 const parsedAliases = aliases ? JSON.parse(aliases) : [];
@@ -19,7 +20,7 @@ const wikipediaUrl = `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwik
       birthDate && (
         <div class="detail-item">
           <dt>Born</dt>
-          <dd>{birthDate}</dd>
+          <dd><Date date={birthDate}/></dd>
         </div>
       )
     }
@@ -28,7 +29,7 @@ const wikipediaUrl = `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwik
       deathDate && (
         <div class="detail-item">
           <dt>Died</dt>
-          <dd>{deathDate}</dd>
+          <dd><Date date={deathDate}/></dd>
         </div>
       )
     }

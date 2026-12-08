@@ -1,5 +1,6 @@
 ---
 import BaseLayout  from "../../layouts/BaseLayout.astro";
+import Date from "../../components/Date.astro";
 import { getEventsIndex } from "../../lib/db/events";
 
 const name = "Events";
@@ -13,10 +14,19 @@ const eventsIndex = await getEventsIndex();
 >
 	<div>
 		<h1>Events</h1>
-		    <ul>
+		  <ul>
       {eventsIndex.map((event) => (
         <li>
-          <a href={`/events/${event.Slug}/`}>{event.Name}: ({event.StartDate} - {event.EndDate})</a>
+          <a href={`/events/${event.Slug}/`}>
+          {event.Name}: {" "} 
+          {event.StartDate && <Date date={event.StartDate}/>}
+          {event.EndDate && (
+            <>
+              {" - "}
+              <Date date={event.EndDate}/>
+            </>
+          )}
+          </a>
         </li>
       ))}
     </ul>

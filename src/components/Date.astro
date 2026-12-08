@@ -5,6 +5,8 @@ Exact Date   : 1932-11-27 -> 1932-11-27
 Exact Month  : 1932-11    -> 1932-11-??
 Exact Year   : 1932       -> 1932-??-??
 Exact Decade : 193        -> 1930s
+After        : 1938+      -> After 1938
+Before       : 1938-      -> Before 1938
 */
 interface Props {
   date: string;
@@ -16,11 +18,14 @@ const { date } = Astro.props;
 const EXACT_MONTH_LENGTH = 7;
 const EXACT_YEAR_LENGTH = 4;
 const EXACT_DECADE_LENGTH = 3;
+const BEFORE_AFTER_LENGTH = 5;
 
 function formatDate(rawDate: string) : string {
   const cleanDate = rawDate.trim();
   const dateLength = cleanDate.length;
-
+  if(dateLength === 0){
+    return `Unknown`;
+  }
   if(dateLength === EXACT_DECADE_LENGTH ){
     return `${cleanDate}0s`;
   }
@@ -30,10 +35,17 @@ function formatDate(rawDate: string) : string {
   if(dateLength === EXACT_MONTH_LENGTH){
     return `${cleanDate}-??`;
   }
-  return cleanDate;
+  if(dateLength === BEFORE_AFTER_LENGTH){
+    if(cleanDate[4] === "+"){
+      return `After ${cleanDate.substring(0,4)}`
+    }
+    return `Before ${cleanDate.substring(0,4)}`;
+  }
+  return `${cleanDate}`;
 }
 
 const formattedDate = formatDate(date);
 
+// Note: Don't add datetime attribute, as it doesn't support "193"
 ---
-<time datetime={date}>{formattedDate}</time>
+<time>{formattedDate}</time>

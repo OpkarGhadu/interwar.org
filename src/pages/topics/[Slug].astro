@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getTopicsPaths, getTopicById, getEventsForTopic } from "../../lib/db/topics";
 import Credits from "../../components/Credits.astro";
+import Date from "../../components/Date.astro";
 
 export async function getStaticPaths() {
   const topics = await getTopicsPaths();
@@ -48,11 +49,10 @@ const [topic, events] = await Promise.all([
         <ul>
           {events.map((event) => (
             <li>
-              {event.StartDate ? (
-                <span>{event.StartDate}: </span>
-              ) : (
-                <span>Unknown Date: </span>
-              )}
+              {
+              event.StartDate && <Date date={event.StartDate}/> 
+              <>{ ": " }</>
+              }
               <a href={`/events/${event.Slug}`}>
                 {event.Name}
               </a>

@@ -1,5 +1,6 @@
 ---
 import type { RecordIndex } from "../types/Record";
+import Date from "./Date.astro";
 
 interface Props {
   records: RecordIndex[];
@@ -43,9 +44,6 @@ const groupedRecords = categories
 // const mediaURL = "https://media.interwar.org";
 //console.log("Records: ", records);
 //console.log("Grouped Records: ", groupedRecords);
-
-// Ten digit date: "YYYY-MM-DD"
-const FULL_DATE_LENGTH = 10;
 ---
 
 
@@ -67,15 +65,8 @@ const FULL_DATE_LENGTH = 10;
         <ul>
           {category.records.map((record) => (
             <li>
-              {/* If record date length is < 10, it is not
-                a complete date, so add circa 
-              */}
-              {record.Date 
-                ? record.Date.length === FULL_DATE_LENGTH 
-                  ? <span>{record.Date}: </span> 
-                  : <span>c. {record.Date}: </span> 
-                : <span>Unknown Date: </span> }
-              <a href={`/records/${record.Slug}`}>
+              {record.Date && 
+              <Date date={record.Date}/>} — <a href={`/records/${record.Slug}`}> 
                 {record.DocumentTitle}
               </a>
             </li>

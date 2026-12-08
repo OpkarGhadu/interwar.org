@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getEventsPaths, getEventById, getRecordsForEvent } from "../../lib/db/events";
 import Credits from "../../components/Credits.astro";
+import Date from "../../components/Date.astro";
 
 export async function getStaticPaths() {
   const events = await getEventsPaths();
@@ -45,9 +46,6 @@ const groupedRecords = categories
       }),
   }))
   .filter((category) => category.records.length > 0);
-
-// Ten digit date: "YYYY-MM-DD"
-const FULL_DATE_LENGTH = 10;
 ---
 
 <BaseLayout
@@ -65,9 +63,9 @@ const FULL_DATE_LENGTH = 10;
         <div class="detail">
           <h2>Date</h2>
           <p>
-            {event.StartDate || "Unknown"}
-            {event.EndDate && event.EndDate !== event.StartDate && (
-              <> – {event.EndDate}</>
+            {event.StartDate && <Date date={event.StartDate}/>}
+            {event.EndDate && (
+              <> – <Date date={event.EndDate}/></>
             )}
           </p>
         </div>
@@ -99,11 +97,7 @@ const FULL_DATE_LENGTH = 10;
             <ul>
               {category.records.map((record) => (
                 <li>
-                  {record.Date 
-                    ? record.Date.length === FULL_DATE_LENGTH 
-                      ? <span>{record.Date}: </span> 
-                      : <span>c. {record.Date}: </span> 
-                    : <span>Unknown Date: </span>}
+                  {record.Date && (<Date date={record.Date}/><>{": "}</>)}
                   <a href={`/records/${record.Slug}`}>
                     {record.DocumentTitle}
                   </a>

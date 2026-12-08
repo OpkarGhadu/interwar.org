@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getRecordPaths, getRecordById } from "../../lib/db/records";
 import { marked } from "marked";
+import Date from "../../components/Date.astro";
 
 const mediaURL = "https://media.interwar.org";
 
@@ -100,8 +101,8 @@ Record Metadata:
 
     <section>
       <h2>Record Information</h2>
-      {record.Date && <p>Date: {record.Date}</p>}
-      {record.DateEnd && <p>End Date: {record.DateEnd}</p>}
+      {record.Date && <p>Date: <Date date={record.Date}/></p>}
+      {record.DateEnd && <p>End Date: <Date date={record.DateEnd}/></p>}
       <p>Country: {record.Country || "Unknown"}</p>
       <p>City: {record.City || "Unknown"}</p>
       <p>Format: {record.MediaFormat}</p>
