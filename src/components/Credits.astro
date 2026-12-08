@@ -3,6 +3,6 @@ const {dateAdded, dateUpdated} = Astro.props;
 ---
 <section>
   <h2>Credits</h2>
-  <p>Date Added: {dateAdded}</p>
-  <p>Last Updated: {dateUpdated}</p>
+  <p>Date Added: <time datetime={dateAdded}>{dateAdded}</time></p>
+  <p>Last Updated: <time datetime={dateUpdated}>{dateUpdated}</time></p>
 </section>
