@@ -5,17 +5,62 @@ import { getPeopleIndex } from "../../lib/db/people";
 const name = "People";
 const description = "People";
 const peopleIndex = await getPeopleIndex();
+
+// SortName = "<LastName>, <FirstName>"
+// People index is sorted, but we will group by SortName letter for anchoring
+const groupedPeople = peopleIndex.reduce((accumulator, person) => {
+  const letter = (person.SortName || person.Name).trim().charAt(0).toUpperCase() || "#";
+
+  if(!accumulator[letter]) {
+    accumulator[letter] = [];
+  }
+  accumulator[letter].push(person);
+  return accumulator;
+
+}, {} as Record<string, typeof peopleIndex>);
+
+const sections = Object.entries(groupedPeople);
+
 ---
 
 <BaseLayout pageTitle={name} pageDescription={description}>
   <div>
+
     <h1>People</h1>
-    <ul>
-      {peopleIndex.map((person) => (
-        <li>
-          <a href={`/people/${person.Slug}/`}>{person.Name}</a>
-        </li>
-      ))}
-    </ul>
+    
+    <nav class="letter-anchors">
+      {sections.map(([letter,]) => (
+        <a href={`#letter-${letter}`}>{letter}</a>
+      ))
+      }
+    </nav>
+
+    <div class="letters">
+      {sections.map(([letter, people]) => (
+        <section id={`letter-${letter}`}>
+        <h2>{letter}</h2>
+        <ul>
+          {people.map((person) => (
+            <li>
+              <a href={`/people/${person.Slug}/`}>{person.Name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+.letter-anchors {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.letters {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+</style>

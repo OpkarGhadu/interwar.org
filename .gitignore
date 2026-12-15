@@ -2,7 +2,7 @@
 todo.txt
 dump.sql
 _assets/
-
+.vscode
 # build output
 dist/
 .wrangler/
