@@ -72,7 +72,7 @@ export async function getEventsForTopic(topicId: number): Promise<EventIndex[]> 
             JOIN Entities e ON ev.EntityId = e.EntityId
             JOIN Relationships rel ON ev.EntityId = rel.SubjectEntityId
             WHERE rel.ObjectEntityId = ?
-              AND rel.RelationshipType = 'about'
+              AND rel.RelationshipType = 'categorized_under'
               AND rel.PublicationStatus = 1
               AND e.PublicationStatus = 1
             ORDER BY COALESCE(ev.StartDate, e.DateAdded) DESC

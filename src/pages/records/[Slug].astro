@@ -1,6 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getRecordPaths, getRecordById, recordCreatedBy, recordAssociatedEvents } from "../../lib/db/records";
+import {
+  getRecordPaths,
+  getRecordById,
+  recordCreatedBy,
+  recordAssociatedEvents,
+} from "../../lib/db/records";
 import { marked } from "marked";
 import Date from "../../components/Date.astro";
 
@@ -62,30 +67,6 @@ Record Metadata:
       <h1>{record.DocumentTitle}</h1>
     </section>
 
-    {createdBy.length > 0 && (
-
-      <section>
-      {/* TODO: Display unknown / org is no person */}
-      <span><>Created by: </>
-        {createdBy.map((creator) => (
-            <a href={`/people/${creator.Slug}`}>{creator.Name}</a>
-        ))}
-      </span>
-    </section>
-      )}
-
-    { associatedEvents.length > 0 && (
-
-      <section>
-        {/*TODO: Move to component */}
-        <span><>Associated Events: </>
-          {associatedEvents.map((event) => (
-            <a href={`/events/${event.Slug}`}>{event.Name}</a>
-          ))}
-        </span>
-      </section>
-    )}
-
     {mediaLink && record.MediaFormat === "image" && (
       <img
         src={mediaLink}
@@ -127,8 +108,40 @@ Record Metadata:
 
     <section>
       <h2>Record Information</h2>
-      {record.Date && <p>Date: <Date date={record.Date}/></p>}
-      {record.DateEnd && <p>End Date: <Date date={record.DateEnd}/></p>}
+
+      {createdBy.length > 0 && (
+        <p>
+          {/* TODO: Display unknown / org is no person */}
+          <span>
+            <>Created by: </>
+            {createdBy.map((creator) => (
+              <a href={`/people/${creator.Slug}`}>{creator.Name}</a>
+            ))}
+          </span>
+        </p>
+      )}
+
+      {associatedEvents.length > 0 && (
+        <p>
+          {/*TODO: Move to component */}
+          <span>
+            <>Associated Events: </>
+            {associatedEvents.map((event) => (
+              <a href={`/events/${event.Slug}`}>{event.Name}</a>
+            ))}
+          </span>
+        </p>
+      )}
+      {record.Date && (
+        <p>
+          Date: <Date date={record.Date} />
+        </p>
+      )}
+      {record.DateEnd && (
+        <p>
+          End Date: <Date date={record.DateEnd} />
+        </p>
+      )}
       <p>Country: {record.Country || "Unknown"}</p>
       <p>City: {record.City || "Unknown"}</p>
       <p>Format: {record.MediaFormat}</p>
@@ -157,19 +170,23 @@ Record Metadata:
     margin-bottom: 0.5rem;
   }
 
-.text {
-  h1, h2, h3, h4 {
-    text-align: center;
-  }
+  .text {
+    h1,
+    h2,
+    h3,
+    h4 {
+      text-align: center;
+    }
 
-  p {
-    margin-bottom: 1rem;
-    text-indent: 1em;
-  }
+    p {
+      margin-bottom: 1rem;
+      text-indent: 1em;
+    }
 
-  ul, ol {
-    margin-bottom: 1rem;
-    margin-left: 2rem;
+    ul,
+    ol {
+      margin-bottom: 1rem;
+      margin-left: 2rem;
+    }
   }
-}
 </style>
