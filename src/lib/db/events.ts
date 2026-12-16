@@ -137,7 +137,7 @@ export async function getCalendarForEvent(
                 Sources
             FROM Calendar
             WHERE ParentEventId = ?
-            ORDER BY SortOrder ASC, Date ASC
+            ORDER BY Date ASC, SortOrder ASC
         `)
     .bind(entityId)
     .all<CalendarItem>();

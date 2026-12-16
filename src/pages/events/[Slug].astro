@@ -106,19 +106,21 @@ const groupedRecords = categories
     {calendar.length > 0 && (
       <section class="event-calendar">
         <h2>Calendar</h2>
+        <div class="calendar-grid">
         {calendar.map((item) => (
-            <article class="event-item">
+          <article class="event-item">
                 {item.Date && <p>{item.Date}</p>}
                 {item.Time && <p>{item.Time}</p>}
                 <p>{item.Name}</p>
                 {item.Description && <p>{item.Description}</p>}
                 {(item.City || item.Country) && (
-                <p>
+                  <p>
                 {[item.City, item.Country].filter(Boolean).join(", ")}
                 </p>
                 )}
             </article>
         ))}
+        </div>
       </section>
     )}
 
@@ -163,10 +165,21 @@ const groupedRecords = categories
 </BaseLayout>
 
 <style>
-.event-item {
+.calendar-grid {
   display: flex;
-  flex-direction: row;
-  gap: 10px;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.event-item {
+  display: grid;
+  grid-template-columns: 1fr 6fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.event-item p {
+  margin: 0;
 }
 
 .event-participants {
