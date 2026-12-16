@@ -1,4 +1,4 @@
-import type { Record, RecordCreator, RecordIndex, RecordPath } from '../../types/Record';
+import type { Record, RecordCreator, RecordEvent, RecordIndex, RecordPath } from '../../types/Record';
 import { env } from 'cloudflare:workers';
 
 // Full record for an individual record page
@@ -49,6 +49,37 @@ export async function recordCreatedBy(
 
     return results;
 };
+
+// Get all events a record is part of
+export async function recordAssociatedEvents(
+    entityId: number
+): Promise<RecordEvent[]> {
+    const { results } = await env.interwarDB
+        .prepare(`
+            SELECT
+                e.EntityId,
+                e.Slug,
+                e.Name,
+                e.StartDate,
+                e.EndDate
+            FROM Relationships r
+            JOIN Events e
+                ON e.EntityId = r.ObjectEntityId
+            WHERE r.RelationshipType = 'about'
+              AND r.SubjectEntityId = ?
+              AND r.PublicationStatus = 1
+              AND e.EntityId IN (
+                  SELECT EntityId
+                  FROM Entities
+                  WHERE PublicationStatus = 1
+              )
+            ORDER BY e.StartDate ASC
+        `)
+        .bind(entityId)
+        .all<RecordEvent>();
+
+    return results;
+}
 
 // index for a particular person's page
 /*

@@ -40,3 +40,11 @@ export type RecordCreator = {
     Slug: string;
     Name: string;
 }
+
+export type RecordEvent = {
+    EntityId: number;
+    Slug: string;
+    Name: string;
+    StartDate: string | null;
+    EndDate: string | null;
+}
