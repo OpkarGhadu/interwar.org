@@ -1,4 +1,4 @@
-import type { Record, RecordIndex, RecordPath } from '../../types/Record';
+import type { Record, RecordCreator, RecordIndex, RecordPath } from '../../types/Record';
 import { env } from 'cloudflare:workers';
 
 // Full record for an individual record page
@@ -26,6 +26,29 @@ export async function getRecordById(entityId: number): Promise<Record> {
 
   return record;
 }
+
+// See who created a record
+export async function recordCreatedBy(
+  entityId: number): Promise<RecordCreator[]>  {
+    const { results } = await env.interwarDB
+        .prepare(`
+            SELECT
+                p.EntityId,
+                p.Slug,
+                p.Name
+            FROM Relationships r
+            JOIN People p
+                ON p.EntityId = r.ObjectEntityId
+            WHERE r.RelationshipType = 'created_by'
+              AND r.SubjectEntityId = ?
+              AND r.PublicationStatus = 1
+            ORDER BY p.SortName ASC
+        `)
+        .bind(entityId)
+        .all<RecordCreator>();
+
+    return results;
+};
 
 // index for a particular person's page
 /*

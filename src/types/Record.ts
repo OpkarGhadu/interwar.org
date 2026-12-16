@@ -34,3 +34,9 @@ export type RecordPath = {
   EntityId: number;
   Slug: string;
 };
+
+export type RecordCreator = {
+    EntityId: number;
+    Slug: string;
+    Name: string;
+}

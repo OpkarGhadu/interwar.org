@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getRecordPaths, getRecordById } from "../../lib/db/records";
+import { getRecordPaths, getRecordById, recordCreatedBy } from "../../lib/db/records";
 import { marked } from "marked";
 import Date from "../../components/Date.astro";
 
@@ -17,9 +17,9 @@ export async function getStaticPaths() {
 
 const { entityId } = Astro.props;
 const record = await getRecordById(entityId);
+const createdBy = await recordCreatedBy(entityId);
 
 const mediaLink = record.StorageKey ? `${mediaURL}/${record.StorageKey}` : null;
-
 const renderedOriginalText = record.OriginalText
   ? await marked.parse(record.OriginalText)
   : "";
@@ -59,6 +59,18 @@ Record Metadata:
     <section>
       <h1>{record.DocumentTitle}</h1>
     </section>
+
+    {createdBy.length > 0 && (
+
+      <section>
+      {/* TODO: Display unknown / org is no person */}
+      <span><>Created By: </>
+        {createdBy.map((creator) => (
+            <a href={`/people/${creator.Slug}`}>{creator.Name}</a>
+        ))}
+      </span>
+    </section>
+      )}
 
     {mediaLink && record.MediaFormat === "image" && (
       <img
