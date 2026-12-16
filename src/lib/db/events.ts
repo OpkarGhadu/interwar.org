@@ -2,6 +2,7 @@ import type { Event, EventIndex, EventPath } from '../../types/Event';
 import { env } from 'cloudflare:workers';
 import type { RecordIndex } from '../../types/Record';
 import type { PersonIndex } from '../../types/Person';
+import type { CalendarItem } from '../../types/Calendar';
 
 export async function getEventsIndex(): Promise<EventIndex[]> {
   const { results } = await env.interwarDB
@@ -92,14 +93,14 @@ export async function getRecordsForEvent(entityId: number): Promise<RecordIndex[
 
 
 export interface EventParticipant {
-    EntityId: number;
-    Name: string;
-    Slug: string;
+  EntityId: number;
+  Name: string;
+  Slug: string;
 }
 
 export async function getParticipantsForEvent(entityId: number): Promise<EventParticipant[]> {
-    const { results } = await env.interwarDB
-        .prepare(`
+  const { results } = await env.interwarDB
+    .prepare(`
             SELECT
                 p.EntityId,
                 p.Name,
@@ -112,9 +113,35 @@ export async function getParticipantsForEvent(entityId: number): Promise<EventPa
               AND r.PublicationStatus = 1
             ORDER BY p.SortName ASC
         `)
-        .bind(entityId)
-        .all<EventParticipant>();
+    .bind(entityId)
+    .all<EventParticipant>();
 
-    return results;
+  return results;
 }
 
+export async function getCalendarForEvent(
+  entityId: number): Promise<CalendarItem[]> {
+  const { results } = await env.interwarDB
+    .prepare(`
+            SELECT
+                CalendarId,
+                ParentEventId,
+                Date,
+                DateEnd,
+                Time,
+                SortOrder,
+                Name,
+                Description,
+                City,
+                Country,
+                Sources
+            FROM Calendar
+            WHERE ParentEventId = ?
+            ORDER BY SortOrder ASC, Date ASC
+        `)
+    .bind(entityId)
+    .all<CalendarItem>();
+
+  return results;
+
+}

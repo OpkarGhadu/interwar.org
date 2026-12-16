@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getEventsPaths, getEventById, getRecordsForEvent, getParticipantsForEvent } from "../../lib/db/events";
+import { getEventsPaths, getEventById, getRecordsForEvent, getParticipantsForEvent, getCalendarForEvent } from "../../lib/db/events";
 import Credits from "../../components/Credits.astro";
 import Date from "../../components/Date.astro";
 
@@ -20,10 +20,11 @@ export async function getStaticPaths() {
 const { entityId } = Astro.props;
 
 // Fetch event data and related records concurrently
-const [event, records, participants] = await Promise.all([
+const [event, records, participants, calendar] = await Promise.all([
   getEventById(entityId),
   getRecordsForEvent(entityId),
   getParticipantsForEvent(entityId),
+  getCalendarForEvent(entityId),
 ]);
 
 // Group records by media format category
@@ -49,6 +50,7 @@ const groupedRecords = categories
   .filter((category) => category.records.length > 0);
 
 // console.log("Participants: ", participants)
+
 ---
 
 <BaseLayout
@@ -100,6 +102,27 @@ const groupedRecords = categories
       </section>
     )}
 
+    {/* TODO: Put event in component */}
+    {calendar.length > 0 && (
+      <section class="event-calendar">
+        <h2>Calendar</h2>
+        {calendar.map((item) => (
+            <article class="event-item">
+                <p>{item.Name}</p>
+                {item.Date && <p>{item.Date}</p>}
+                {item.Time && <p>{item.Time}</p>}
+                {item.Description && <p>{item.Description}</p>}
+                {(item.City || item.Country) && (
+                <p>
+                {[item.City, item.Country].filter(Boolean).join(", ")}
+                </p>
+                )}
+            </article>
+        ))}
+      </section>
+    )}
+
+
     {/* Simple Grouped Records Section */}
     {groupedRecords.length > 0 && (
       <section class="event-records">
@@ -140,6 +163,12 @@ const groupedRecords = categories
 </BaseLayout>
 
 <style>
+.event-item {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
 .event-participants {
   display:flex;
   flex-direction: row;
