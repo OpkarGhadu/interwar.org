@@ -25,3 +25,12 @@ export type PersonPath = {
   EntityId: number;
   Slug: string;
 };
+
+// Gives the events an individual participated in
+export type ParticipatedEvent = {
+    EntityId: number;
+    Slug: string;
+    Name: string;
+    StartDate: string | null;
+    EndDate: string | null;
+}

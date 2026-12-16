@@ -1,4 +1,4 @@
-import type { Person, PersonIndex, PersonPath } from '../../types/Person';
+import type { ParticipatedEvent, Person, PersonIndex, PersonPath } from '../../types/Person';
 import { env } from 'cloudflare:workers';
 
 export async function getPeopleIndex(): Promise<PersonIndex[]> {
@@ -57,4 +57,33 @@ export async function getPeoplePaths(): Promise<PersonPath[]> {
     .all<PersonPath>();
 
   return results;
+}
+
+
+export async function getEventsPersonParticipatedIn(entityId: number): Promise<ParticipatedEvent[]> {
+  const { results } = await env.interwarDB
+        .prepare(`
+            SELECT
+                e.EntityId,
+                e.Slug,
+                e.Name,
+                e.StartDate,
+                e.EndDate
+            FROM Relationships r
+            JOIN Events e
+                ON e.EntityId = r.ObjectEntityId
+            WHERE r.RelationshipType = 'participated_in'
+              AND r.SubjectEntityId = ?
+              AND r.PublicationStatus = 1
+              AND e.EntityId IN (
+                  SELECT EntityId
+                  FROM Entities
+                  WHERE PublicationStatus = 1
+              )
+            ORDER BY e.StartDate ASC
+        `)
+        .bind(entityId)
+        .all<ParticipatedEvent>();
+
+    return results;
 }

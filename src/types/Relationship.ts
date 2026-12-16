@@ -1,6 +1,15 @@
 
 // New Relationship Directions
 /* 
+- ('contributors' , 00000001), 00000001 -> 01000000 (1 Million)
+- ('organization' , 01000001), 01000001 -> 02000000 (1 Million)
+- ('topic'        , 02000001), 02000001 -> 10000000 (8 Million)
+
+- ('person'       , 10000001), 10000001 -> 20000000 (10 Million)
+- ('event'        , 20000001), 20000001 -> 50000000 (30 Million)
+- ('record'       , 50000001); 50000001 -> 80000000 (30 Million)
+
+
 | Relationship      | Subject | Object           | Meaning 
 
   created_by	        Record  → Person / Org.    | Some records, like dispatches, have no author, so will be credited to organisation NOTE: or UNKNOWN

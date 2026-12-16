@@ -1,0 +1,33 @@
+---
+import type { ParticipatedEvent } from '../types/Person';
+import Date from "./Date.astro";
+
+interface Props {
+  events: ParticipatedEvent[];
+}
+
+const {events} = Astro.props
+
+---
+<ul>
+{events.map((event) => (
+  <li>
+    <a href={`/events/${event.Slug}`}>
+      {event.Name}
+          {event.StartDate && (
+            <>
+            {": "}
+            <Date date={event.StartDate}/>
+            </>
+          )}
+          {event.EndDate && (
+            <>
+              {" - "}
+              <Date date={event.EndDate}/>
+            </>
+          )}
+    </a>
+  
+  </li>
+))}
+</ul>

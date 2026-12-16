@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPeoplePaths, getPersonById } from "../../lib/db/people";
+import { getEventsPersonParticipatedIn, getPeoplePaths, getPersonById } from "../../lib/db/people";
 // import { getRecordsForPerson } from "../../lib/db/records";
 
 import {
@@ -13,6 +13,7 @@ import Details from "../../components/Details.astro";
 import Biography from "../../components/Biography.astro";
 import Records from "../../components/Records.astro";
 import Credits from "../../components/Credits.astro";
+import Events from "../../components/Events.astro";
 
 export async function getStaticPaths() {
   const people = await getPeoplePaths();
@@ -30,8 +31,10 @@ export async function getStaticPaths() {
 const { entityId } = Astro.props;
 const person = await getPersonById(entityId);
 
+// TODO: Group Together in a single call
 const createdRecords = await getRecordsCreatedByPerson(entityId);
 const featuredRecords = await getRecordsFeaturingPerson(entityId);
+const participatedEvents = await getEventsPersonParticipatedIn(entityId);
 //const records = await getRecordsForPerson(entityId);
 //console.log("CREATED ", createdRecords);
 //console.log("FEATURED ", featuredRecords);
@@ -62,9 +65,17 @@ const featuredRecords = await getRecordsFeaturingPerson(entityId);
 
     <Biography biography={person.Biography} />
 
+    {participatedEvents.length > 0 && (
+      <section>
+        <h2>Events {person.Name} Participated In</h2>
+        <Events events={participatedEvents}/>
+      </section>
+    )}
+
+
     {createdRecords.length > 0 && (
       <section>
-        <h2>Records Created by {person.Name}</h2>
+        <h2>Records Created By {person.Name}</h2>
         <Records records={createdRecords} />
       </section>
     )}
