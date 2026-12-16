@@ -108,9 +108,9 @@ const groupedRecords = categories
         <h2>Calendar</h2>
         {calendar.map((item) => (
             <article class="event-item">
-                <p>{item.Name}</p>
                 {item.Date && <p>{item.Date}</p>}
                 {item.Time && <p>{item.Time}</p>}
+                <p>{item.Name}</p>
                 {item.Description && <p>{item.Description}</p>}
                 {(item.City || item.Country) && (
                 <p>

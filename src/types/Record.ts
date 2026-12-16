@@ -48,3 +48,10 @@ export type RecordEvent = {
     StartDate: string | null;
     EndDate: string | null;
 }
+
+// For the people a record is about
+export type RecordPerson = {
+    EntityId: number;
+    Slug: string;
+    Name: string;
+}

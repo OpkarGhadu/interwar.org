@@ -5,15 +5,15 @@ import {
   getRecordById,
   recordCreatedBy,
   recordAssociatedEvents,
+  recordAssociatedPeople,
 } from "../../lib/db/records";
 import { marked } from "marked";
 import Date from "../../components/Date.astro";
 
-const mediaURL = "https://media.interwar.org";
 
 export async function getStaticPaths() {
   const records = await getRecordPaths();
-
+  
   return records.map((record) => ({
     params: { Slug: record.Slug },
     props: { entityId: record.EntityId },
@@ -21,11 +21,14 @@ export async function getStaticPaths() {
 }
 
 const { entityId } = Astro.props;
-// TODO group calls
+// TODO group calls together
 const record = await getRecordById(entityId);
 const createdBy = await recordCreatedBy(entityId);
 const associatedEvents = await recordAssociatedEvents(entityId);
+const associatedPeople = await recordAssociatedPeople(entityId);
 
+// console.log("People: ", associatedPeople);
+const mediaURL = "https://media.interwar.org";
 const mediaLink = record.StorageKey ? `${mediaURL}/${record.StorageKey}` : null;
 const renderedOriginalText = record.OriginalText
   ? await marked.parse(record.OriginalText)
@@ -127,7 +130,29 @@ Record Metadata:
           <span>
             <>Associated Events: </>
             {associatedEvents.map((event) => (
-              <a href={`/events/${event.Slug}`}>{event.Name}</a>
+              <a 
+                href={`/events/${event.Slug}`}
+                class="associate-link"
+              >
+                {event.Name}
+              </a>
+            ))}
+          </span>
+        </p>
+      )}
+
+      {associatedPeople.length > 0 && (
+        <p>
+          {/* TODO Move to Component, use flex*/}
+          <span>
+            <>Associated People: </>
+            {associatedPeople.map((people) => (
+              <a 
+                href={`/people/${people.Slug}`}
+                class="associate-link"
+              >
+                {people.Name}
+              </a>
             ))}
           </span>
         </p>
@@ -166,6 +191,9 @@ Record Metadata:
 </BaseLayout>
 
 <style>
+.associate-link {
+  margin-left: 10px;
+}
   p {
     margin-bottom: 0.5rem;
   }

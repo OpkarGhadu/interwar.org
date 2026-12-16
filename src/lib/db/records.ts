@@ -1,4 +1,4 @@
-import type { Record, RecordCreator, RecordEvent, RecordIndex, RecordPath } from '../../types/Record';
+import type { Record, RecordCreator, RecordEvent, RecordIndex, RecordPath, RecordPerson } from '../../types/Record';
 import { env } from 'cloudflare:workers';
 
 // Full record for an individual record page
@@ -77,6 +77,35 @@ export async function recordAssociatedEvents(
         `)
         .bind(entityId)
         .all<RecordEvent>();
+
+    return results;
+}
+
+// Get all people a record is about
+export async function recordAssociatedPeople(
+    entityId: number
+): Promise<RecordPerson[]> {
+    const { results } = await env.interwarDB
+        .prepare(`
+            SELECT
+                p.EntityId,
+                p.Slug,
+                p.Name
+            FROM Relationships r
+            JOIN People p
+                ON p.EntityId = r.ObjectEntityId
+            WHERE r.RelationshipType = 'features'
+              AND r.SubjectEntityId = ?
+              AND r.PublicationStatus = 1
+              AND p.EntityId IN (
+                  SELECT EntityId
+                  FROM Entities
+                  WHERE PublicationStatus = 1
+              )
+            ORDER BY p.SortName ASC
+        `)
+        .bind(entityId)
+        .all<RecordPerson>();
 
     return results;
 }
