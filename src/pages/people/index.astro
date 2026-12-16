@@ -30,14 +30,14 @@ const sections = Object.entries(groupedPeople);
     
     <nav class="letter-anchors">
       {sections.map(([letter,]) => (
-        <a href={`#letter-${letter}`}>{letter}</a>
+        <a href={`#${letter}`}>{letter}</a>
       ))
       }
     </nav>
 
     <div class="letters">
       {sections.map(([letter, people]) => (
-        <section id={`letter-${letter}`}>
+        <section id={`${letter}`}>
         <h2>{letter}</h2>
         <ul>
           {people.map((person) => (

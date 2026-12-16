@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getEventsPaths, getEventById, getRecordsForEvent } from "../../lib/db/events";
+import { getEventsPaths, getEventById, getRecordsForEvent, getParticipantsForEvent } from "../../lib/db/events";
 import Credits from "../../components/Credits.astro";
 import Date from "../../components/Date.astro";
 
@@ -20,9 +20,10 @@ export async function getStaticPaths() {
 const { entityId } = Astro.props;
 
 // Fetch event data and related records concurrently
-const [event, records] = await Promise.all([
+const [event, records, participants] = await Promise.all([
   getEventById(entityId),
   getRecordsForEvent(entityId),
+  getParticipantsForEvent(entityId),
 ]);
 
 // Group records by media format category
@@ -46,6 +47,8 @@ const groupedRecords = categories
       }),
   }))
   .filter((category) => category.records.length > 0);
+
+// console.log("Participants: ", participants)
 ---
 
 <BaseLayout
@@ -57,6 +60,18 @@ const groupedRecords = categories
     <header class="event-header">
       <h1>{event.Name}</h1>
     </header>
+    
+    <section>
+      <h2>Participants</h2>
+      <nav class="event-participants">
+        {participants.map((participant) => (
+          <a href={`/people/${participant.Slug}`}>
+          {participant.Name}
+        </a>
+      ))}
+      </nav>
+    </section>
+    
 
     <section class="event-details">
       {(event.StartDate || event.EndDate) && (
@@ -125,6 +140,13 @@ const groupedRecords = categories
 </BaseLayout>
 
 <style>
+.event-participants {
+  display:flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
 .event-page {
   max-width: 900px;
   margin-inline: auto;

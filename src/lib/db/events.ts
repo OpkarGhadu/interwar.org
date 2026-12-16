@@ -1,6 +1,7 @@
 import type { Event, EventIndex, EventPath } from '../../types/Event';
 import { env } from 'cloudflare:workers';
 import type { RecordIndex } from '../../types/Record';
+import type { PersonIndex } from '../../types/Person';
 
 export async function getEventsIndex(): Promise<EventIndex[]> {
   const { results } = await env.interwarDB
@@ -88,3 +89,32 @@ export async function getRecordsForEvent(entityId: number): Promise<RecordIndex[
 
   return results;
 }
+
+
+export interface EventParticipant {
+    EntityId: number;
+    Name: string;
+    Slug: string;
+}
+
+export async function getParticipantsForEvent(entityId: number): Promise<EventParticipant[]> {
+    const { results } = await env.interwarDB
+        .prepare(`
+            SELECT
+                p.EntityId,
+                p.Name,
+                p.Slug
+            FROM Relationships r
+            JOIN People p
+                ON p.EntityId = r.SubjectEntityId
+            WHERE r.RelationshipType = 'participated_in'
+              AND r.ObjectEntityId = ?
+              AND r.PublicationStatus = 1
+            ORDER BY p.SortName ASC
+        `)
+        .bind(entityId)
+        .all<EventParticipant>();
+
+    return results;
+}
+
