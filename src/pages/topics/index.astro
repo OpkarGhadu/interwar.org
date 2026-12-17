@@ -13,7 +13,13 @@ const topicsIndex = await getTopicsIndex();
 >
 	<div>
 		<h1>Topics</h1>
-				    <ul>
+		<p>
+      A Topic is a recurring historical subject, 
+      movement, development, or area of interest 
+      that connects multiple events, people, and records.
+    </p>
+
+    <ul>
       {topicsIndex.map((topics) => (
         <li>
           <a href={`/topics/${topics.Slug}/`}>{topics.Name}</a>
@@ -23,3 +29,10 @@ const topicsIndex = await getTopicsIndex();
 	</div>
 
 </BaseLayout>
+
+<style>
+  p {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+</style>
