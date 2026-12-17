@@ -11,6 +11,11 @@
   --primary-color-bg: #fffff8;
 }
 
+::selection {
+  background-color: #ffe600; /* Highlighter color */
+  color: #000000;            /* Highlighted text color */
+}
+
 html {
   box-sizing: border-box;
   font-size: 100%;
