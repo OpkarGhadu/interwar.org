@@ -17,20 +17,20 @@ const eventsIndex = await getEventsIndex();
 		  <ul>
       {eventsIndex.map((event) => (
         <li>
-        <a href={`/events/${event.Slug}`}>
-          {event.Name}
           {event.StartDate && (
             <>
-            {": "}
             <Date date={event.StartDate}/>
             </>
           )}
           {event.EndDate && (
             <>
-              {" - "}
+              {" to "}
               <Date date={event.EndDate}/>
             </>
           )}
+          {" - "}
+        <a href={`/events/${event.Slug}`}>
+          {event.Name}
         </a>
         </li>
       ))}

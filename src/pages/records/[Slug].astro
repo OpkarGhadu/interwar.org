@@ -128,7 +128,7 @@ Record Metadata:
         <p>
           {/*TODO: Move to component */}
           <span>
-            <>Associated Events: </>
+            <>Featured Events: </>
             {associatedEvents.map((event) => (
               <a 
                 href={`/events/${event.Slug}`}
@@ -145,7 +145,7 @@ Record Metadata:
         <p>
           {/* TODO Move to Component, use flex*/}
           <span>
-            <>Associated People: </>
+            <>Featured People: </>
             {associatedPeople.map((people) => (
               <a 
                 href={`/people/${people.Slug}`}
@@ -183,6 +183,7 @@ Record Metadata:
       )}
 
       <h2>Sources and Notes</h2>
+      <p>Identifier: {entityId}</p>
       <p>Source: {record.Sources || "Unknown"}</p>
       <p>Rights: {record.Rights || "Unknown"}</p>
       {record.Notes && <p>Editors Note: {record.Notes}</p>}

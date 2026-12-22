@@ -63,4 +63,36 @@ const sections = Object.entries(groupedPeople);
   flex-direction: column;
   flex-wrap: wrap;
 }
+
+.letters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.letters section h2 {
+  margin-bottom: 0.5rem;
+}
+
+.letters ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.letters li {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .letters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .letters {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

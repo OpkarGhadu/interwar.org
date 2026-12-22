@@ -14,10 +14,10 @@ const records = await getRecordIndex();
   <ul>
     {records.map((record) => (
       <li>
+        {record.Date && <span><Date date={record.Date}/> - </span>}
         <a href={`/records/${record.Slug}/`}>
           {record.DocumentTitle}
         </a>
-        {record.Date && <span> - <Date date={record.Date}/></span>}
         <span> ({record.MediaFormat})</span>
       </li>
     ))}
