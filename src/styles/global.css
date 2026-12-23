@@ -5,6 +5,20 @@
   padding: 0;
 }
 
+/* Fonts 
+@font-face {
+  font-family: "Coelacanth";
+  src: url(./coelacanth/Coelacanth.otf);
+}
+
+
+p {
+  font-family: 'Coelacanth';
+  font-weight: normal;
+  font-style: normal;
+}
+*/
+
 :root { 
   /* Global Colours */
   --primary-color-text: #111122;
@@ -41,7 +55,10 @@ main {
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+  min-height: 70vh;
 }
+
+
 
 /* Links should match the text color of the body but be underlined */
 

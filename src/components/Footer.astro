@@ -1,6 +1,9 @@
 ---
-//const mailIcon = "src/assets/mail-fill.svg";
-//const githubIcon = "src/assets/github-fill.svg";
+const mailIcon = "src/assets/mail-fill.svg";
+const githubIcon = "src/assets/github-fill.svg";
+//const githubSponsors = "src/assets/githubsponsors.svg";
+//const patreonIcon = "src/assets/patreon.svg";
+const xIcon = "src/assets/twitter-x-fill.svg";
 
 const currentYear = new Date().getFullYear();
 
@@ -9,6 +12,7 @@ const description = "An archive of interwar history.";
 interface Link {
   title: string;
   url: string;
+  icon?: string;
 }
 
 const internalLinks: Link[] = [
@@ -36,20 +40,29 @@ const externalLinks: Link[] = [
   {
     title: "Email",
     url: "mailto:oghadu@gmail.com",
+    icon: mailIcon,
   },
   /*
-    {
-      title: 'Patreon',
-      url:'https://patreon.com',
-    },
-    {
-      title: 'X',
-      url:'https://x.com',
-    },
-  */
+  {
+    title: "Patreon",
+    url: "https://patreon.com",
+    icon: patreonIcon,
+  },
+  {
+    title: "Github Sponsors",
+    url: "https://github.com/sponsors/OpkarGhadu",
+    icon: githubSponsors,
+  },
+    */
+  {
+    title: "X",
+    url: "https://x.com/OpkarGhadu",
+    icon: xIcon,
+  },
   {
     title: "Github",
     url: "https://github.com/OpkarGhadu/interwar.org",
+    icon: githubIcon,
   },
 ];
 ---
@@ -69,15 +82,13 @@ const externalLinks: Link[] = [
         <p class="footer-box-title">Information</p>
         <nav>
           <ul class="footer-link-list">
-            {
-              internalLinks.map((link) => (
-                <li>
-                  <a class="footer-link-item" href={link.url}>
-                    {link.title}
-                  </a>
-                </li>
-              ))
-            }
+            {internalLinks.map((link) => (
+              <li>
+                <a class="footer-link-item" href={link.url}>
+                  {link.title}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
@@ -85,15 +96,22 @@ const externalLinks: Link[] = [
         <p class="footer-box-title">Links</p>
         <nav>
           <ul class="footer-link-list">
-            {
-              externalLinks.map((link) => (
-                <li>
-                  <a class="footer-link-item" href={link.url}>
+            {externalLinks.map((link) => (
+              <li>
+                <a class="footer-link-item" href={link.url}>
+                  {/*
+                    
                     {link.title}
-                  </a>
-                </li>
-              ))
-            }
+                    */}
+                  <img
+                    src={link.icon}
+                    alt={link.title}
+                    width="20"
+                    height="20"
+                  />
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
@@ -133,6 +151,7 @@ const externalLinks: Link[] = [
   .footer-box-title {
     font-size: 1rem;
     font-weight: bold;
+    margin-bottom: 0.5rem;
   }
   .footer-copyright {
     margin-top: 1rem;
@@ -157,9 +176,11 @@ const externalLinks: Link[] = [
       flex-direction: row;
       justify-content: space-between;
     }
-    .footer-link-list {
-      flex-direction: column;
-      gap: 0rem;
-    }
+    {/*
+      .footer-link-list {
+        flex-direction: column;
+        gap: 0rem;
+      }
+      */}
   }
 </style>
