@@ -30,10 +30,17 @@ const associatedPeople = await recordAssociatedPeople(entityId);
 // console.log("People: ", associatedPeople);
 const mediaURL = "https://media.interwar.org";
 const mediaLink = record.StorageKey ? `${mediaURL}/${record.StorageKey}` : null;
+
 const renderedOriginalText = record.OriginalText
   ? await marked.parse(record.OriginalText)
   : "";
-/* 
+
+const renderedTranslatedText = record.TranslatedText
+  ? await marked.parse(record.TranslatedText)
+  : "";
+
+
+  /* 
 Entity Metadata:
   EntityId: number;
   DateAdded: string;
@@ -105,7 +112,10 @@ Record Metadata:
     {record.TranslatedText && (
       <section>
         <h2>Translated Text</h2>
-        <p>{record.TranslatedText}</p>
+               <div class="text">
+        <p class="text" set:html={renderedTranslatedText}/>
+
+               </div>
       </section>
     )}
 
