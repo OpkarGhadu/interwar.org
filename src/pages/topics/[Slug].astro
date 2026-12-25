@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getTopicsPaths, getTopicById, getEventsForTopic } from "../../lib/db/topics";
-import Credits from "../../components/Credits.astro";
+import Metadata from "../../components/Metadata.astro";
 import Date from "../../components/Date.astro";
 
 export async function getStaticPaths() {
@@ -69,7 +69,7 @@ const [topic, events] = await Promise.all([
       </section>
     )}
 
-    <Credits
+    <Metadata
       entityId={entityId}
       dateAdded={topic.DateAdded}
       dateUpdated={topic.LastUpdated}

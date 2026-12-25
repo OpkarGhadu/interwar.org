@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getEventsPaths, getEventById, getRecordsForEvent, getParticipantsForEvent, getCalendarForEvent } from "../../lib/db/events";
-import Credits from "../../components/Credits.astro";
+import Metadata from "../../components/Metadata.astro";
 import Date from "../../components/Date.astro";
 
 export async function getStaticPaths() {
@@ -156,7 +156,7 @@ const groupedRecords = categories
       </section>
     )}
 
-    <Credits
+    <Metadata
       entityId={entityId}
       dateAdded={event.DateAdded}
       dateUpdated={event.LastUpdated}

@@ -12,7 +12,7 @@ import Quote from "../../components/Quote.astro";
 import Details from "../../components/Details.astro";
 import Biography from "../../components/Biography.astro";
 import Records from "../../components/Records.astro";
-import Credits from "../../components/Credits.astro";
+import Metadata from "../../components/Metadata.astro";
 import Events from "../../components/Events.astro";
 
 export async function getStaticPaths() {
@@ -87,7 +87,7 @@ const participatedEvents = await getEventsPersonParticipatedIn(entityId);
       </section>
     )}
 
-    <Credits 
+    <Metadata 
       entityId={entityId}
       dateAdded={person.DateAdded} 
       dateUpdated={person.LastUpdated} 
