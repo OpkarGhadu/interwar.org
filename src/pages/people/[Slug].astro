@@ -87,7 +87,11 @@ const participatedEvents = await getEventsPersonParticipatedIn(entityId);
       </section>
     )}
 
-    <Credits dateAdded={person.DateAdded} dateUpdated={person.LastUpdated} />
+    <Credits 
+      entityId={entityId}
+      dateAdded={person.DateAdded} 
+      dateUpdated={person.LastUpdated} 
+    />
   </article>
 </BaseLayout>
 

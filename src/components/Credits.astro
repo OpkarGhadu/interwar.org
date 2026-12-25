@@ -1,8 +1,9 @@
 ---
-const {dateAdded, dateUpdated} = Astro.props;
+const {entityId, dateAdded, dateUpdated} = Astro.props;
 ---
 <section>
   <h2>Credits</h2>
+  <p>Identifier: {entityId}</p>
   <p>Date Added: <time datetime={dateAdded}>{dateAdded}</time></p>
   <p>Last Updated: <time datetime={dateUpdated}>{dateUpdated}</time></p>
 </section>

@@ -9,6 +9,7 @@ import {
 } from "../../lib/db/records";
 import { marked } from "marked";
 import Date from "../../components/Date.astro";
+import Credits from "../../components/Credits.astro";
 
 
 export async function getStaticPaths() {
@@ -193,11 +194,14 @@ Record Metadata:
       )}
 
       <h2>Sources and Notes</h2>
-      <p>Identifier: {entityId}</p>
       <p>Source: {record.Sources || "Unknown"}</p>
       <p>Rights: {record.Rights || "Unknown"}</p>
       {record.Notes && <p>Editors Note: {record.Notes}</p>}
     </section>
+
+    <Credits
+      entityId={entityId}
+    />
   </article>
 </BaseLayout>
 
